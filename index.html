@@ -37,7 +37,7 @@
 
 
             <!-- 1: Painel de Entrada - Aqui o user vai digitar as informações -->
-            <section aria-labelledby="form-title" class="panel-informations">
+            <section aria-labelledby="form-title" class="informations-panel">
                 <h2 id="form-title">Dados da Assinatura</h2>
                 <form id="signature-form">
 
@@ -120,6 +120,37 @@
                         </div>
                     </fieldset>
                 </form>
+            </section>
+
+            <!-- 2: Painel de Vizualização de Código e Preview -->
+
+            <section aria-labelledby="preview-title" class="preview-panel">
+                <h2 id="preview-title">Prévia em Tempo Real</h2>
+
+                <!-- Card de Pré-visualização Visual -->
+                <div class="card-preview">
+                    <h3>Prévia Visual:</h3>
+                    <div id="preview-render" class="signature-canvas" aria-live="polite">
+                    <!-- A tabela da assinatura será renderizada aqui via JS -->
+                    </div>
+                </div>
+
+                <!-- Área de Código Fonte Exportável -->
+        <div class="card-code">
+          <div class="code-header">
+            <h3>Código HTML (Pronto para copiar):</h3>
+            <!-- Botão com atributo type="button" explícito -->
+            <button type="button" id="copy-code-btn" class="btn-copy">
+              📋 Copiar Código HTML
+            </button>
+          </div>
+
+          <!-- pre e code garantem que quebras de linha e tags sejam exibidas como texto -->
+          <pre><code id="code-output">Clique em digitar para gerar o código...</code></pre>
+        </div>
+
+        <!-- Feedback de Acessibilidade para a Ação de Cópia -->
+        <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
             </section>
         </div>
     </main>
