@@ -12,7 +12,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
-    
+
     <!--Link dos Arquivos CSS e JS-->
 
     <!--CSS-->
@@ -29,7 +29,9 @@
         <!--Cabeçalho-->
         <header>
             <h1>SignaCraft 📩 | Assinaturas HTML para email</h1>
-            <p class="p-header">Gere <strong>assinaturas</strong> de <strong>e-mail</strong> <strong>profissionais</strong> compatíveis com <strong>Gmail</strong>, <strong>Outlook</strong> e <strong>Mail</strong>.</p>
+            <p class="p-header">Gere <strong>assinaturas</strong> de <strong>e-mail</strong>
+                <strong>profissionais</strong> compatíveis com <strong>Gmail</strong>, <strong>Outlook</strong> e
+                <strong>Mail</strong>.</p>
         </header>
 
         <!-- Div que engloba toda a parte principal do site, as duas partes-->
@@ -44,39 +46,28 @@
 
                     <!--Grupo 1: Informações pessoais-->
                     <fieldset>
-                        
+
                         <legend>Informações Pessoais</legend>
 
                         <div class="form-group">
                             <label for="user-name">Nome Completo *</label>
-                            <input type="text"
-                                   required
-                                   placeholder="Digite seu nome completo..."
-                                   autocomplete="name"
-                                   id="user-name"
-                                   name="userName">
+                            <input type="text" required placeholder="Digite seu nome completo..." autocomplete="name"
+                                id="user-name" name="userName">
                         </div>
                         <div class="form-group">
                             <label for="user-role">Cargo / Ocupação empresarial</label>
-                            <input type="text"
-                                   placeholder="Ex: Desenvolvedor, Gerente..."
-                                   required
-                                   id="user-role"
-                                   name="userRole">
+                            <input type="text" placeholder="Ex: Desenvolvedor, Gerente..." required id="user-role"
+                                name="userRole">
                         </div>
                         <div class="form-group">
                             <label for="user-company">Empresa / Projeto</label>
-                            <input type="text"
-                                   id="user-company"
-                                   name="userCompany"
-                                   placeholder="Ex: Microsoft, Soluções Práticas...">
+                            <input type="text" id="user-company" name="userCompany"
+                                placeholder="Ex: Microsoft, Soluções Práticas...">
                         </div>
                         <div class="form-group">
                             <label for="user-photo">URL da Foto / Logo</label>
-                            <input type="url" 
-                                   name="userPhoto" 
-                                   id="user-photp"
-                                   placeholder="https://exemplo.com/sua-foto.png">
+                            <input type="url" name="userPhoto" id="user-photp"
+                                placeholder="https://exemplo.com/sua-foto.png">
                             <small>Use um link público de imagem (PNG ou JPG recomendado).</small>
                         </div>
                     </fieldset>
@@ -89,34 +80,23 @@
 
                         <div class="form-group">
                             <label for="user-tel">Telefone / WhatsApp</label>
-                            <input type="tel"
-                                   id="user-tel"
-                                   autocomplete="tel"
-                                   placeholder="Ex: +55 (11) 99999-8888"
-                                   maxlength="19"
-                                   name="userTel">
+                            <input type="tel" id="user-tel" autocomplete="tel" placeholder="Ex: +55 (11) 99999-8888"
+                                maxlength="19" name="userTel">
                         </div>
                         <div class="form-group">
                             <label for="user-email">E-mail</label>
-                            <input type="email"
-                                   id="user-email"
-                                   name="userEmail"
-                                   autocomplete="email"
-                                   placeholder="Ex: exemplo@mail.com">
+                            <input type="email" id="user-email" name="userEmail" autocomplete="email"
+                                placeholder="Ex: exemplo@mail.com">
                         </div>
                         <div class="form-group">
                             <label for="user-linkedin">Perfil do LinkdIn</label>
-                            <input type="url"
-                                   id="user-linkedin"
-                                   name="userLinkedIn"
-                                   placeholder="Ex: www.linkedin.com/in/seuperfil">
+                            <input type="url" id="user-linkedin" name="userLinkedIn"
+                                placeholder="Ex: www.linkedin.com/in/seuperfil">
                         </div>
                         <div class="form-group">
                             <label for="user-portfolio">GitHub / Portfólio</label>
-                            <input type="url"
-                                   id="user-portfolio"
-                                   name="userPortfolio"
-                                   placeholder="Ex: https://www.seuperfilgithub.com.br">
+                            <input type="url" id="user-portfolio" name="userPortfolio"
+                                placeholder="Ex: https://www.seuperfilgithub.com.br">
                         </div>
                     </fieldset>
                 </form>
@@ -131,26 +111,26 @@
                 <div class="card-preview">
                     <h3>Prévia Visual:</h3>
                     <div id="preview-render" class="signature-canvas" aria-live="polite">
-                    <!-- A tabela da assinatura será renderizada aqui via JS -->
+                        <!-- A tabela da assinatura será renderizada aqui via JS -->
                     </div>
                 </div>
 
                 <!-- Área de Código Fonte Exportável -->
-        <div class="card-code">
-          <div class="code-header">
-            <h3>Código HTML (Pronto para copiar):</h3>
-            <!-- Botão com atributo type="button" explícito -->
-            <button type="button" id="copy-code-btn" class="btn-copy">
-              📋 Copiar Código HTML
-            </button>
-          </div>
+                <div class="card-code">
+                    <div class="code-header">
+                        <h3>Código HTML (Pronto para copiar):</h3>
+                        <!-- Botão com atributo type="button" explícito -->
+                        <button type="button" id="copy-code-btn" class="btn-copy">
+                            📋 Copiar Código HTML
+                        </button>
+                    </div>
 
-          <!-- pre e code garantem que quebras de linha e tags sejam exibidas como texto -->
-          <pre><code id="code-output">Clique em digitar para gerar o código...</code></pre>
-        </div>
+                    <!-- pre e code garantem que quebras de linha e tags sejam exibidas como texto -->
+                    <pre><code id="code-output">Clique em digitar para gerar o código...</code></pre>
+                </div>
 
-        <!-- Feedback de Acessibilidade para a Ação de Cópia -->
-        <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+                <!-- Feedback de Acessibilidade para a Ação de Cópia -->
+                <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
             </section>
         </div>
     </main>
