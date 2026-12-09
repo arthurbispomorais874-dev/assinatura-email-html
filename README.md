@@ -27,9 +27,7 @@ A interface mantém os dados preenchidos sincronizados com a prévia visual e co
 
 ## Demonstração
 
-<!-- Substitua pelo GIF ou screenshot do projeto. Sugestão: ./assets/signacraft-demo.gif -->
-
-![Demonstração do SignaCraft](./assets/signacraft-demo.gif)
+![Demonstração do SignaCraft](/assets/screenshot-do-projeto.png)
 
 ## Funcionalidades
 
@@ -98,10 +96,14 @@ signacraft/
 
 ## Autor
 
-**[Seu nome]**
+**[Arthur Morais Bispo]**
 
 - [LinkedIn](https://www.linkedin.com/in/seu-perfil/)
 - [GitHub](https://github.com/seu-usuario)
 - [Portfólio](https://seu-portfolio.com)
+
+  **Não fique clonando repositório, a não ser que queira**
+  Clique no link abaixo para ver o projeto online.
+- [Online](https://assinatura-email-html-fiik.vercel.app/)
 
 <!-- Atualize os links acima e o link da demo antes de publicar o README. -->
