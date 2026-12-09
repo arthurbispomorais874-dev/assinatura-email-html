@@ -1,35 +1,24 @@
-/* Mapeando os Elementos da DOM */
-
+/* ==================================================================== */
+/* 1. MAPEAMENTO DOS ELEMENTOS DO DOM                                   */
+/* ==================================================================== */
 const form = document.querySelector('#signature-form');
 const previewRender = document.querySelector('#preview-render');
 const codeOutput = document.querySelector('#code-output');
 const copyBtn = document.querySelector('#copy-code-btn');
 const copyStatus = document.querySelector('#copy-status');
 
+/* ==================================================================== */
+/* 2. EXTRAÇÃO DE DADOS (FORMDATA)                                      */
+/* ==================================================================== */
 const getFormData = (formElement) => {
-
-    const formData = new FormData(formElement);
-
-
-    return Object.fromEntries(formData.entries());
+  const formData = new FormData(formElement);
+  return Object.fromEntries(formData.entries());
 };
 
-
-const handleFormInput = () => {
-  
-  const currentData = getFormData(form);
-
-  form.addEventListener("input", updateAppView);
-
-  updateAppView();
-};
-
-form.addEventListener("input", handleFormInput);
-
-// ==================================================================== //
-
+/* ==================================================================== */
+/* 3. HIGIENIZAÇÃO E TRATAMENTO DE OPCIONAIS                            */
+/* ==================================================================== */
 const sanitizeData = (data) => {
-  // Desestruturação: extraímos cada campo do objeto que veio do FormData
   const {
     userName,
     userRole,
@@ -42,18 +31,18 @@ const sanitizeData = (data) => {
   } = data;
 
   const safeName = userName?.trim() || 'Seu Nome';
-const safeRole = userRole?.trim() || 'Seu cargo';
-const safePhoto = userPhoto?.trim() || 'https://via.placeholder.com/90';
+  const safeRole = userRole?.trim() || 'Seu Cargo';
+  const safePhoto = userPhoto?.trim() || 'https://via.placeholder.com/90';
 
-const companyBlock = userCompany?.trim()
+  const companyBlock = userCompany?.trim()
     ? ` | <strong>${userCompany.trim()}</strong>`
     : '';
 
-const telBlock = userTel?.trim()
+  const telBlock = userTel?.trim()
     ? `<div style="margin-bottom: 4px;">📞 ${userTel.trim()}</div>`
     : '';
 
-const emailBlock = userEmail?.trim() 
+  const emailBlock = userEmail?.trim() 
     ? `<div style="margin-bottom: 4px;">✉️ <a href="mailto:${userEmail.trim()}" style="color: #0066cc; text-decoration: none;">${userEmail.trim()}</a></div>` 
     : '';
 
@@ -65,8 +54,7 @@ const emailBlock = userEmail?.trim()
     ? `<a href="${userPortfolio.trim()}" target="_blank" style="color: #0066cc; text-decoration: none;">Portfólio</a>` 
     : '';
 
-
-return {
+  return {
     safeName,
     safeRole,
     safePhoto,
@@ -76,19 +64,64 @@ return {
     linkedInBlock,
     portfolioBlock
   };
-
 };
 
+/* ==================================================================== */
+/* 4. MOTOR DE TEMPLATE (ESTA ERA A FUNÇÃO QUE FALTAVA!)                 */
+/* ==================================================================== */
+const generateSignatureTemplate = (cleanData) => {
+  const {
+    safeName,
+    safeRole,
+    safePhoto,
+    companyBlock,
+    telBlock,
+    emailBlock,
+    linkedInBlock,
+    portfolioBlock
+  } = cleanData;
+
+  const socialRow = (linkedInBlock || portfolioBlock)
+    ? `<div style="margin-top: 8px;">${linkedInBlock}${portfolioBlock}</div>`
+    : '';
+
+  return `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #333333; line-height: 1.4;">
+  <tr>
+    <td style="padding-right: 15px; vertical-align: top;">
+      <img src="${safePhoto}" alt="${safeName}" width="80" height="80" style="border-radius: 50%; display: block; object-fit: cover;" />
+    </td>
+    <td style="border-left: 2px solid #0066cc; padding-left: 15px; vertical-align: top;">
+      <div style="font-size: 16px; font-weight: bold; color: #111111;">${safeName}</div>
+      <div style="color: #666666; font-size: 13px; margin-bottom: 8px;">
+        ${safeRole}${companyBlock}
+      </div>
+      ${telBlock}
+      ${emailBlock}
+      ${socialRow}
+    </td>
+  </tr>
+</table>`.trim();
+};
+
+/* ==================================================================== */
+/* 5. ATUALIZAÇÃO DA INTERFACE (ORQUESTRADOR)                           */
+/* ==================================================================== */
 const updateAppView = () => {
+  const rawData = getFormData(form);
+  const cleanData = sanitizeData(rawData);
+  const signatureHTML = generateSignatureTemplate(cleanData);
 
-    const rawData = getFormData(form);
+  previewRender.innerHTML = signatureHTML;
+  codeOutput.textContent = signatureHTML;
+};
 
-    const cleanData = sanitizeData(rawData);
+/* ==================================================================== */
+/* 6. ESCUTA DE EVENTOS E INICIALIZAÇÃO                                 */
+/* ==================================================================== */
 
-    const signatureHTML = generateSignatureTemplate(cleanData);
+// O evento 'input' chama DIRETAMENTE a função que atualiza a tela
+form.addEventListener('input', updateAppView);
 
-    previewRender.innerHTML = signatureHTML;
-
-    codeOutput.textContent = signatureHTML;
-}
-
+// Chamada inicial para preencher a tela assim que a página abre
+updateAppView();
