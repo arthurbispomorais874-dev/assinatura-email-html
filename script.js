@@ -15,3 +15,11 @@ const getFormData = (formElement) => {
 };
 
 
+const handleFormInput = () => {
+  
+  const currentData = getFormData(form);
+
+  console.log('Dados em tempo real: ', currentData)
+};
+
+form.addEventListener("input", handleFormInput);
