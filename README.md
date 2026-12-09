@@ -103,7 +103,7 @@ signacraft/
 - [Portfólio](https://seu-portfolio.com)
 
   **Não fique clonando repositório, a não ser que queira**
-  Clique no link abaixo para ver o projeto online.
+   | Clique no link abaixo para ver o projeto online.
 - [Online](https://assinatura-email-html-fiik.vercel.app/)
 
 <!-- Atualize os links acima e o link da demo antes de publicar o README. -->
