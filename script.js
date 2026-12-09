@@ -116,12 +116,37 @@ const updateAppView = () => {
   codeOutput.textContent = signatureHTML;
 };
 
-/* ==================================================================== */
-/* 6. ESCUTA DE EVENTOS E INICIALIZAÇÃO                                 */
-/* ==================================================================== */
-
-// O evento 'input' chama DIRETAMENTE a função que atualiza a tela
 form.addEventListener('input', updateAppView);
 
-// Chamada inicial para preencher a tela assim que a página abre
 updateAppView();
+
+
+const copySignatureCode = async () => {
+  const codeToCopy = codeOutput.textContent;
+  const originalBtnText = '📋 Copiar Código HTML';
+
+  try {
+    await navigator.clipboard.writeText(codeToCopy);
+    copyBtn.textContent = '✅ Copiado com sucesso!';
+    copyBtn.disabled = true;
+    copyStatus.textContent = 'Código HTML da assinatura copiado para a área de transferência com sucesso.';
+
+    setTimeout(() => {
+      copyBtn.textContent = originalBtnText;
+      copyBtn.disabled = false;
+      copyStatus.textContent = '';
+    }, 2500);
+  } catch (error) {
+    console.error(error);
+    copyBtn.textContent = '❌ Erro ao copiar';
+    copyStatus.textContent = 'Não foi possível copiar o código. Tente manualmente.';
+
+    setTimeout(() => {
+      copyBtn.textContent = originalBtnText;
+      copyBtn.disabled = false;
+      copyStatus.textContent = '';
+    }, 2500);
+  }
+};
+
+copyBtn.addEventListener('click', copySignatureCode);
