@@ -6,3 +6,12 @@ const codeOutput = document.querySelector('#code-output');
 const copyBtn = document.querySelector('#copy-code-btn');
 const copyStatus = document.querySelector('#copy-status');
 
+const getFormData = (formElement) => {
+
+    const formData = new FormData(formElement);
+
+
+    return Object.fromEntries(formData.entries());
+};
+
+
